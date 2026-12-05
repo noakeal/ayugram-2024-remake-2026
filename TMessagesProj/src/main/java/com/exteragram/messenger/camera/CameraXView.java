@@ -140,7 +140,11 @@ public class CameraXView extends BaseCameraView {
         outerPaint.setStrokeWidth(AndroidUtilities.dp(2));
         innerPaint.setColor(0x7fffffff);
         ((DisplayManager) getContext().getSystemService(Context.DISPLAY_SERVICE)).registerDisplayListener(displayOrientationListener, null);
-        worldOrientationListener.enable();
+        try {
+            worldOrientationListener.enable();
+        } catch (Throwable e) {
+            org.telegram.messenger.FileLog.e(e);
+        }
     }
 
     @Override
