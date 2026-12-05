@@ -49,7 +49,13 @@ public class OrientationHelper {
 
     public void start() {
         if (orientationEventListener.canDetectOrientation()) {
-            orientationEventListener.enable();
+            try {
+                orientationEventListener.enable();
+            } catch (Throwable e) {
+                // Transsion/HiOS: SensorManager.registerListener may throw UnsupportedOperationException (getAppUid)
+                org.telegram.messenger.FileLog.e(e);
+                orientationEventListener = null;
+            }
         } else {
             orientationEventListener.disable();
             orientationEventListener = null;
